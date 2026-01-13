@@ -1,0 +1,425 @@
+@font-face {
+  font-family: "Rubic";
+  src: url(./assets/fonts/Rubik-VariableFont_wght.ttf);
+  font-weight: 300 900;
+}
+@font-face {
+  font-family: "Rubic-italic";
+  src: url(./assets/fonts/Rubik-Italic-VariableFont_wght.ttf);
+  font-weight: 300 900;
+}
+
+:root {
+  /* Colors */
+  --grey-500: #626c7f;
+  --grey-50: #f4f6fa;
+  --blue-950: #2d3949;
+  --blue-900: #313e51;
+  --blue-850: #3b4d66;
+  --blue-500: #306aff;
+  --blue-300: #abc1e1;
+  --blue-100: #edf1f9;
+  --blue-50: #ebf0ff;
+  --green-500: #2fd887;
+  --green-100: #e0fdef;
+  --purple-600: #a729f5;
+  --purple-100: #f6e7ff;
+  --orange-400: #ff7e35;
+  --orange-50: #fff5ed;
+  --red-500: #ee5454;
+
+  /* Variables for theme toggler  */
+  --toggle-theme-container-height: 20px;
+  --toggle-theme-container-width: 35px;
+  --toggle-icon-size: 14px;
+
+  /* Default Colors for light mode */
+  --bg-color: var(--grey-50);
+  --base-text-color: var(--blue-900);
+  --subject-pick-text-color: var(--grey-500);
+  --button-color: white;
+  --theme-icon-color: var(--grey-500);
+  --progress-bar: white;
+
+  /* Font variables Mobile first */
+  --fs-preset-1: 88px;
+  --fs-preset-2: 2.5rem;
+  --fs-preset-3: 1.25;
+  --fs-preset-4: 1.125rem;
+  --fs-preset-5: 0.875rem;
+  --fs-preset-6: 1.125rem;
+
+  /* image paths */
+  --pattern-mobile: url(./assets/images/pattern-background-mobile-light.svg);
+  --pattern-tablet: url(./assets/images/pattern-background-tablet-light.svg);
+  --pattern-desktop: url(./assets/images/pattern-background-desktop-light.svg);
+}
+
+* {
+  font-family: "Rubic", system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+[data-theme="dark"] {
+  --bg-color: var(--blue-900);
+  --base-text-color: white;
+  --subject-pick-text-color: var(--blue-300);
+  --button-color: var(--blue-850);
+  --theme-icon-color: white;
+  --progress-bar: var(--blue-850);
+
+  --pattern-mobile: url(./assets/images/pattern-background-mobile-dark.svg);
+  --pattern-tablet: url(./assets/images/pattern-background-tablet-dark.svg);
+  --pattern-desktop: url(./assets/images/pattern-background-desktop-dark.svg);
+
+  transition: 200ms;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image: var(--pattern-mobile);
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
+  padding: 1rem 1.5rem;
+  color: var(--base-text-color);
+}
+
+/* Classes for fonts */
+.text-preset-1 {
+  font-size: var(--fs-preset-1);
+  line-height: 100%;
+}
+.text-preset-2 {
+  font-size: var(--fs-preset-2);
+  line-height: 100%;
+}
+.text-preset-3 {
+  font-size: var(--fs-preset-3);
+  line-height: 120%;
+}
+.text-preset-4 {
+  font-size: var(--fs-preset-4);
+  line-height: 100%;
+}
+.text-preset-5 {
+  font-size: var(--fs-preset-5);
+  line-height: 150%;
+}
+.text-preset-6 {
+  font-size: var(--fs-preset-6);
+  line-height: 100%;
+}
+.light {
+  font-weight: 300;
+}
+.regular {
+  font-weight: 400;
+}
+.medium {
+  font-weight: 500;
+}
+.italic {
+  font-family: "Rubic-italic", system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, sans-serif;
+}
+.display-none {
+  display: none;
+}
+
+/* ---------------------------------------- */
+
+/* Styling for Dark/Light Mode */
+.color-theme-switch-container {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 0.5rem;
+}
+.toggle-theme-container {
+  background-color: var(--purple-600);
+  width: var(--toggle-theme-container-width);
+  height: var(--toggle-theme-container-height);
+  padding: 0.25rem;
+  border-radius: calc(var(--toggle-theme-container-height) / 2);
+  display: flex;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+}
+
+.set-moon-icon {
+  justify-content: end;
+}
+
+.toggle-theme-switcher {
+  background-color: white;
+  width: calc(var(--toggle-theme-container-height) - 8px);
+  height: calc(var(--toggle-theme-container-height) - 8px);
+  border-radius: 100%;
+}
+
+.color-theme-switch-container svg {
+  width: var(--toggle-icon-size);
+  fill: var(--theme-icon-color);
+}
+/* ------------------------------------- */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+/* Greeting Container */
+.greeting-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.greeting-container p {
+  color: var(--subject-pick-text-color);
+}
+/* subject-switch container */
+.subject-switch-container {
+  flex-grow: 1;
+}
+.subject-switch-container ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.subject-switch-container li {
+  list-style-type: none;
+}
+.subject-switch-container button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  gap: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background-color: var(--button-color);
+  box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.1);
+  color: var(--base-text-color);
+  cursor: pointer;
+}
+
+.subject-switch-container button:hover {
+  scale: 1.03;
+}
+
+/* ------------------------------- */
+
+.title-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quiz-title-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.question-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 465px;
+}
+.question-text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#question-number-text {
+  color: var(--subject-pick-text-color);
+}
+
+#question-progress-container {
+  background-color: var(--progress-bar);
+  height: 1rem;
+  width: 100%;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+}
+#question-progress-bar {
+  background-color: var(--purple-600);
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  transition: 300ms;
+}
+
+.topic-icon {
+  display: grid;
+  place-content: center;
+  padding: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+}
+
+.html-icon-background {
+  background-color: var(--orange-50);
+}
+.css-icon-background {
+  background-color: var(--green-100);
+}
+.javascript-icon-background {
+  background-color: var(--blue-50);
+}
+.accessibility-icon-background {
+  background-color: var(--purple-100);
+}
+.option-letter {
+  background-color: var(--grey-50);
+  color: var(--grey-500);
+}
+
+#question-list-container button {
+  justify-content: space-between;
+}
+#question-list-container div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+img.display-none {
+  display: none;
+}
+
+button.wrong-answer {
+  border: 1px solid var(--red-500);
+}
+button.right-answer {
+  border: 1px solid var(--green-500);
+}
+span.wrong {
+  background-color: var(--red-500);
+  color: white;
+}
+span.right {
+  background-color: var(--green-500);
+  color: white;
+}
+
+.result-container {
+  background-color: var(--button-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 0.75rem;
+  padding: 2rem 80px;
+}
+.result-card {
+  flex-grow: 1;
+}
+.result-container p {
+  color: var(--subject-pick-text-color);
+}
+
+#play-again-btn {
+  width: 100%;
+  background-color: var(--purple-600);
+  color: white;
+  border: none;
+  padding: 1.125rem;
+  margin-top: 1rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+#play-again-btn:hover {
+  scale: 1.03;
+}
+
+@media (min-width: 768px) {
+  /* Start menu view */
+  :root {
+    --toggle-theme-container-height: 28px;
+    --toggle-theme-container-width: 48px;
+    --toggle-icon-size: 24px;
+
+    /* Font variables desktop */
+    --fs-preset-1: 144px;
+    --fs-preset-2: 4rem;
+    --fs-preset-3: 2.25rem;
+    --fs-preset-4: 1.75rem;
+    --fs-preset-5: 1.25rem;
+    --fs-preset-6: 1.5rem;
+  }
+
+  body {
+    background-image: var(--pattern-tablet);
+    padding: 0 4rem;
+  }
+  .start-menu-view {
+    padding: 4rem;
+  }
+  .result-view {
+    padding: 4rem;
+  }
+  .quiz-view {
+    padding: 4rem;
+  }
+  .quiz-title-container {
+    gap: 1.5rem;
+  }
+  .color-theme-switch-container {
+    gap: 1rem;
+  }
+  .layout {
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .topic-icon {
+    padding: 0.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .question-text-container {
+    gap: 1.5rem;
+  }
+  .result-container {
+    gap: 2rem;
+  }
+
+  #question-list-container div {
+    gap: 2rem;
+  }
+
+  .subject-switch-container button {
+    gap: 2rem;
+  }
+
+  #play-again-btn {
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  /* start menu view */
+  body {
+    background-image: var(--pattern-desktop);
+  }
+
+  .layout {
+    flex-direction: row;
+    gap: 8rem;
+    margin: 0 auto;
+    margin-top: 4rem;
+  }
+  .greeting-container {
+    gap: 3rem;
+  }
+}
